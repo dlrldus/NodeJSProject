@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NestJS Board</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="form-container board-container" id="board-container">
+            <h2>자유 게시판</h2>
+            <p class="subtitle">최신 게시글 목록입니다</p>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <button class="btn primary" onclick="openWriteModal()" style="width: auto;">+ 글쓰기</button>
+                <select id="limit-select" onchange="changeLimit(this.value)"
+                    style="padding: 0.5rem; border-radius: 0.5rem; border: 1px solid #E5E7EB;">
+                    <option value="5">5개씩 보기</option>
+                    <option value="10" selected>10개씩 보기</option>
+                    <option value="20">20개씩 보기</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">번호</th>
+                        <th style="width: 50%;">제목</th>
+                        <th style="width: 20%;">작성자</th>
+                        <th style="width: 20%;">작성일</th>
+                    </tr>
+                </thead>
+                <tbody id="board-list">
+                    <!-- Items will be injected here -->
+                </tbody>
+            </table>
+            <div class="pagination">
+                <button id="prev-btn" onclick="changePage(-1)">이전</button>
+                <span id="page-info" style="align-self: center; font-weight: 500; color: var(--text-sub);">1페이지</span>
+                <button id="next-btn" onclick="changePage(1)">다음</button>
+            </div>
+            <p class="switch-text"><a href="#" onclick="logout()">로그아웃</a></p>
+        </div>
+    </div>
+
+    <!-- Write/Edit Modal -->
+    <div id="post-modal" class="modal hidden">
+        <div class="modal-content form-container" style="max-width: 500px; margin: 0;">
+            <h2 id="modal-title">게시글 작성</h2>
+            <form onsubmit="savePost(event)">
+                <input type="hidden" id="post-id">
+                <div class="input-group">
+                    <label>제목</label>
+                    <input type="text" id="post-title" required placeholder="제목을 입력하세요">
+                </div>
+                <div class="input-group">
+                    <label>내용</label>
+                    <textarea id="post-content" rows="5" required placeholder="내용을 입력하세요"
+                        style="width: 100%; padding: 0.75rem; border: 1px solid #E5E7EB; border-radius: 0.75rem; outline: none; box-sizing: border-box; font-family: inherit;"></textarea>
+                </div>
+                <!-- Author is automatically set to logged in user for now -->
+                <div class="modal-actions" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="button" class="btn secondary" onclick="closeModal()">취소</button>
+                    <button type="submit" class="btn primary">저장</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div id="view-modal" class="modal hidden">
+        <div class="modal-content form-container" style="max-width: 500px; margin: 0;">
+            <h2 id="view-title" style="margin-bottom: 0.5rem;"></h2>
+            <p id="view-author" style="font-size: 0.875rem; color: var(--text-sub); margin-bottom: 1.5rem;"></p>
+            <div id="view-content"
+                style="min-height: 100px; padding: 1rem; background: #F9FAFB; border-radius: 0.5rem; margin-bottom: 1.5rem; white-space: pre-wrap;">
+            </div>
+            <div class="modal-actions" style="display: flex; gap: 1rem;">
+                <button type="button" class="btn secondary" onclick="closeModal()">닫기</button>
+                <button type="button" class="btn primary" onclick="editPostFromView()">수정</button>
+                <button type="button" class="btn" style="background-color: #EF4444;"
+                    onclick="deletePostFromView()">삭제</button>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+    <script>
+        // Check login status immediatly
+        if (!localStorage.getItem('accessToken')) {
+            window.location.href = '/index.html';
+        } else {
+            fetchBoard(1);
+        }
+    </script>
+</body>
+
+</html>

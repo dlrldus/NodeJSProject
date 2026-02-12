@@ -1,0 +1,6 @@
+<svg width="200" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#F3F4F6"/>
+  <path d="M100 50 Q150 150 100 250" stroke="#374151" stroke-width="5" fill="none"/>
+  <text x="50%" y="40%" dominant-baseline="middle" text-anchor="middle" font-family="serif" font-weight="bold" font-size="28" fill="#1F2937">Sapiens</text>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#4B5563">Yuval Noah Harari</text>
+</svg>
